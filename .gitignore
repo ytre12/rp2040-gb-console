@@ -1,0 +1,15 @@
+build
+!.vscode/*
+
+# build results
+build/
+*.uf2
+
+# games and the generated ROM array
+*.gb
+*.gbc
+*.sav
+src/rom.c
+
+# The README is not finished.
+README.md
