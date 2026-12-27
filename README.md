@@ -3,14 +3,16 @@
 Маленька консоль на базі контролеру RP2040, що запускає (емулює) одну гру Game Boy із внутрішньої флеш-пам'яті чипу.
 Основано на [RP2040-GB](https://github.com/deltabeard/RP2040-GB) та Peanut-GB.
 
-//ToDo: тут має бути фото прототипу
 ![Друкована плата](/images/image.png)
 
 ## Швидкі посилання
 
 [Схеми](/hardware/schematic/Schematic_Rp2040-gb-console.pdf)
+
 [Garber file](/hardware/pcb/Gerber_Rp2040-gb-console.zip)
+
 [3D вигляд PCB](/hardware/pcb/3D-veiw.zip)
+
 [Імпортувати проект у EadyEDA](/hardware/source/)
 
 ## Компоненти
