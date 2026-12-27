@@ -27,6 +27,7 @@
 /* RP2040 Headers */
 #include <hardware/clocks.h>
 #include <hardware/dma.h>
+#include <hardware/flash.h>
 #include <hardware/spi.h>
 #include <hardware/sync.h>
 #include <hardware/timer.h>
@@ -54,6 +55,20 @@ extern const unsigned char rom[];
 unsigned char rom_bank0[16384];
 static uint8_t ram[32768];
 static int lcd_line_busy = 0;
+
+/* Cartridge RAM is kept in flash at 1.5 MB, above the program and the ROM. */
+#define SAVE_OFFSET	(1536 * 1024)
+static bool save_dirty = false;
+static uint64_t save_time;
+
+static void save_to_flash(void)
+{
+	uint32_t irq = save_and_disable_interrupts();
+	flash_range_erase(SAVE_OFFSET, sizeof(ram));
+	flash_range_program(SAVE_OFFSET, ram, sizeof(ram));
+	restore_interrupts(irq);
+	save_dirty = false;
+}
 
 /* Multicore command structure. */
 union core_cmd {
@@ -112,7 +127,12 @@ uint8_t gb_cart_ram_read(struct gb_s *gb, const uint_fast32_t addr)
 void gb_cart_ram_write(struct gb_s *gb, const uint_fast32_t addr,
 		       const uint8_t val)
 {
-	ram[addr] = val;
+	if(ram[addr] != val)
+	{
+		ram[addr] = val;
+		save_dirty = true;
+		save_time = time_us_64();
+	}
 }
 
 /**
@@ -295,6 +315,9 @@ int main(void)
 	putstdio("AUDIO ");
 #endif
 
+	/* Load the save. */
+	memcpy(ram, (const void *)(XIP_BASE + SAVE_OFFSET), sizeof(ram));
+
 	uint64_t next_frame = time_us_64();
 	while(1)
 	{
@@ -302,6 +325,9 @@ int main(void)
 		static uint16_t stream[1098];
 #endif
 		buttons_read(&gb);
+		/* Write the save once the game has stopped changing it for 1 s. */
+		if(save_dirty && time_us_64() - save_time > 1000000)
+			save_to_flash();
 		gb.gb_frame = 0;
 
 		do {

@@ -41,7 +41,7 @@ target_link_libraries(RP2040_GB
         pico_stdlib pico_stdio pico_bootrom pico_multicore pico_stdio  pico_multicore
         hardware_clocks hardware_pio hardware_vreg hardware_pio
         hardware_sync hardware_pll hardware_spi hardware_irq hardware_dma
-        pico_binary_info)
+        hardware_flash pico_binary_info)
 target_compile_definitions(RP2040_GB PRIVATE
         PARAM_ASSERTIONS_DISABLE_ALL=1
         # PICO_ENTER_USB_BOOT_ON_EXIT=1
@@ -59,7 +59,7 @@ function(pico_add_verbose_dis_output TARGET)
 		)
 endfunction()
 
-# pico_set_binary_type(RP2040_GB copy_to_ram)
+pico_set_binary_type(RP2040_GB copy_to_ram)
 # pico_set_binary_type(RP2040_GB no_flash)
 pico_enable_stdio_usb(RP2040_GB 1)
 pico_enable_stdio_uart(RP2040_GB 0)
