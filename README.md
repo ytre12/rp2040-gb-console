@@ -7,13 +7,10 @@
 
 ## Швидкі посилання
 
-[Схеми](/hardware/schematic/Schematic_Rp2040-gb-console.pdf)
-
-[Garber file](/hardware/pcb/Gerber_Rp2040-gb-console.zip)
-
-[3D вигляд PCB](/hardware/pcb/3D-veiw.zip)
-
-[Імпортувати проект у EadyEDA](/hardware/source/)
+| [Схеми](/hardware/schematic/Schematic_Rp2040-gb-console.pdf) |
+| [Garber file](/hardware/pcb/Gerber_Rp2040-gb-console.zip) |
+| [3D вигляд PCB](/hardware/pcb/3D-veiw.zip) |
+| [Імпортувати проект у EadyEDA](/hardware/source/) |
 
 ## Компоненти
 
