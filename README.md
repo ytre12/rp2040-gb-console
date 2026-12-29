@@ -1,7 +1,7 @@
 # Simple Game Boy Emulator on RP2040
 
 Маленька консоль на базі контролеру RP2040, що запускає (емулює) одну гру Game Boy із внутрішньої флеш-пам'яті чипу.
-Основано на [RP2040-GB](https://github.com/deltabeard/RP2040-GB) та Peanut-GB.
+Основано на [RP2040-GB](https://github.com/deltabeard/RP2040-GB) та [Peanut-GB](https://github.com/deltabeard/Peanut-GB).
 
 ![Друкована плата](/images/image.png)
 
