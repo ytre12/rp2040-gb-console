@@ -185,33 +185,9 @@ void main_core1(void)
 #define BTN_FIRST	2
 #define BTN_COUNT	8
 
-// static void buttons_init(void)
-// {
-// 	static const uint pins[BTN_COUNT] = { 12, 13, 14, 15, 6, 7, 8, 9 };
-
-// 	for(uint i = 0; i < BTN_COUNT; i++)
-// 	{
-// 		gpio_init(pins[i]);
-// 		gpio_pull_up(pins[i]);
-// 	}
-// }
-
-// static void buttons_read(struct gb_s *gb)
-// {
-// 	/* 0 means pressed, both for the GPIO and for the emulator. */
-// 	gb->direct.joypad_bits.up = gpio_get(12);
-// 	gb->direct.joypad_bits.down = gpio_get(13);
-// 	gb->direct.joypad_bits.left = gpio_get(14);
-// 	gb->direct.joypad_bits.right = gpio_get(15);
-// 	gb->direct.joypad_bits.a = gpio_get(6);
-// 	gb->direct.joypad_bits.b = gpio_get(7);
-// 	gb->direct.joypad_bits.start = gpio_get(8);
-// 	gb->direct.joypad_bits.select = gpio_get(9);
-// }
-
 static void buttons_init(void)
 {
-	static const uint pins[BTN_COUNT] = { 14, 15, 16, 17, 6, 7, 8, 9 };
+	static const uint pins[BTN_COUNT] = { 12, 13, 14, 15, 6, 7, 8, 9 };
 
 	for(uint i = 0; i < BTN_COUNT; i++)
 	{
@@ -223,14 +199,14 @@ static void buttons_init(void)
 static void buttons_read(struct gb_s *gb)
 {
 	/* 0 means pressed, both for the GPIO and for the emulator. */
-	gb->direct.joypad_bits.up = gpio_get(14);
-	gb->direct.joypad_bits.down = gpio_get(15);
-	gb->direct.joypad_bits.left = gpio_get(16);
-	gb->direct.joypad_bits.right = gpio_get(17);
+	gb->direct.joypad_bits.up = gpio_get(12);
+	gb->direct.joypad_bits.down = gpio_get(13);
+	gb->direct.joypad_bits.left = gpio_get(14);
+	gb->direct.joypad_bits.right = gpio_get(15);
 	gb->direct.joypad_bits.a = gpio_get(6);
 	gb->direct.joypad_bits.b = gpio_get(7);
-	gb->direct.joypad_bits.select = gpio_get(8);
-	gb->direct.joypad_bits.start = gpio_get(9);
+	gb->direct.joypad_bits.start = gpio_get(8);
+	gb->direct.joypad_bits.select = gpio_get(9);
 }
 
 #if ENABLE_LCD
